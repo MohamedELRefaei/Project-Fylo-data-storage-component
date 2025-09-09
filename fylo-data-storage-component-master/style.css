@@ -1,0 +1,292 @@
+/* ==========================================================================
+   CSS Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* Makes 1rem = 10px for easier calculations */
+}
+
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--blue-950);
+  background-image: url("./images/bg-desktop.png");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 50%; /* Keep aspect ratio but full width */
+  background-attachment: fixed;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   Root Variables
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  /* Primary - Gradient */
+  --gradient-from: hsl(6, 100%, 80%);
+  --gradient-to: hsl(335, 100%, 65%);
+
+  /* Neutral Colors */
+  --blue-200: hsl(243, 100%, 93%);
+  --grayish-blue: hsl(229, 7%, 55%);
+  --blue-850: hsl(228, 56%, 26%);
+  --blue-950: hsl(229, 57%, 11%);
+
+  /* Typography */
+  --font-family: "Raleway", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-size-body: 1.4rem; /* 14px */
+
+  /* Layout Breakpoints */
+  --mobile-width: 37.5rem; /* 375px */
+  --desktop-width: 144rem; /* 1440px */
+
+  /* Spacing (you'll add these as you go) */
+  --spacing-xs: 0.8rem;
+  --spacing-sm: 1.6rem;
+  --spacing-md: 2.4rem;
+  --spacing-lg: 3.2rem;
+  --spacing-xl: 4.8rem;
+  --spacing-xxl: 9.8rem;
+
+  /* Border Radius */
+  --radius-sm: 0.8rem;
+  --radius-md: 1.2rem;
+  --radius-lg: 2rem;
+}
+
+/* ==========================================================================
+   Google Fonts Import
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap");
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  background-color: var(--blue-950);
+  color: var(--blue-200);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+}
+
+.container {
+  width: 90%;
+  max-width: 92rem;
+  display: flex;
+  gap: var(--spacing-md);
+  flex-direction: row;
+  align-items: end; /* Keeps your cards aligned at bottom */
+}
+
+.control-panel {
+  background-color: var(--blue-850);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md) 9rem var(--radius-md) var(--radius-md);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;    /* Changed from center to flex-start */
+  justify-content: flex-start;
+  text-align: left;           /* Changed from center to left */
+}
+
+
+.attribution {
+  position: fixed;
+  bottom: 1rem;
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--grayish-blue);
+  z-index: 10;
+}
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  margin-right: var(--spacing-xxl);
+}
+
+.action-btn {
+  width: 4.8rem;  /* 48px */
+  height: 4.8rem; /* 48px */
+  background-color: var(--blue-950); /* Darker background */
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* Lighter on hover */
+}
+
+.action-btn img {
+  width: 2rem;  /* 20px */
+  height: 2rem; /* 20px */
+}
+.storage-panel {
+  background-color: var(--blue-850);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+  flex: 1; /* Takes remaining space */
+  position: relative; /* Important for the callout positioning */
+}
+
+.usage-text {
+  color: var(--blue-200);
+  margin-bottom: var(--spacing-md);
+  font-weight: var(--font-weight-regular);
+  color: var(--grayish-blue);
+}
+
+.usage-amount {
+  font-weight: var(--font-weight-bold);
+  color: white;
+}
+.progress-wrapper {
+  margin-bottom: var(--spacing-sm);
+}
+
+.storage-progress {
+  width: 100%;
+  height: 1.4rem; /* 20px */
+  background-color: var(--blue-950); /* Dark track */
+  border-radius: 1rem; /* Fully rounded */
+  position: relative;
+  overflow: hidden; /* Keeps fill contained */
+}
+.progress-fill {
+  height: 100%;
+  width: 81.5%; /* 815/1000 = 81.5% */
+  background: linear-gradient(
+    90deg, 
+    var(--gradient-from) 0%, 
+    var(--gradient-to) 100%
+  );
+  border-radius: 1rem;
+  position: relative;
+}
+.progress-dot {
+  width: 1.2rem; /* 12px */
+  height: 1.2rem;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  right: 9.3rem; /* 4px from right edge */
+  transform: translateY(-50%);
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-bold);
+}
+.progress-container {
+  position: relative; /* This is crucial for positioning the callout */
+}
+
+.storage-callout {
+  background-color: white;
+  color: var(--blue-950);
+  padding: 1.6rem 2rem 1.2rem 2rem;
+  border-radius: var(--radius-sm);
+  position: absolute;
+  top: -12rem; /* Higher positioning */
+  right: 0.5rem; /* More space from edge */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+  width: 18rem; /* Fixed width instead of min-width */
+  height: 7.2rem; /* Fixed height */
+}
+
+.storage-callout::after {
+  content: '';
+  position: absolute;
+  bottom: -1.2rem; /* Moved down */
+  right: 0.1rem; /* Positioned more to the right */
+  width: 0;
+  height: 0;
+  border-left: 3rem solid transparent;
+  /* border-right: 2rem solid transparent; */
+  border-top: 2rem solid white;
+  border-radius: 0.2rem; /* Slight rounding */
+}
+
+.callout-amount {
+  font-size: 4rem; /* Larger size */
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  margin: 0;
+  color: var(--blue-950);
+}
+
+.callout-unit {
+  font-size: 1.4rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--grayish-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.15rem;
+  margin-top: 0.2rem;
+  line-height: 1;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fylo cloud storage usage component showing available space" />
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+    <link rel="stylesheet" href="style.css" />
+    
+    <title>Frontend Mentor | Fylo data storage component</title>
+  </head>
+  <body>
+    <main class="container">
+      <!-- Left Control Panel -->
+      <section class="control-panel">
+        <img class="logo" src="./images/logo.svg" alt="Fylo" />
+        <div class="actions">
+          <button type="button" class="action-btn" aria-label="Access documents">
+            <img src="images/icon-document.svg" alt="" />
+          </button>
+          <button type="button" class="action-btn" aria-label="Browse folders">
+            <img src="images/icon-folder.svg" alt="" />
+          </button>
+          <button type="button" class="action-btn" aria-label="Upload files">
+            <img src="images/icon-upload.svg" alt="" />
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Storage Info Panel -->
+      <section class="storage-panel">
+        <p class="usage-text">You've used <strong class="usage-amount">815 GB</strong> of your storage</p>
+        
+        <div class="progress-container">
+          <div class="progress-wrapper">
+            <div class="storage-progress" role="progressbar" aria-valuenow="815" aria-valuemin="0" aria-valuemax="1000" aria-label="Storage usage">
+              <div class="progress-fill"></div>
+              <div class="progress-dot"></div>
+            </div>
+            <div class="progress-labels">
+              <span class="min-label">0 GB</span>
+              <span class="max-label">1 TB</span>
+            </div>
+          </div>
+          
+          <div class="storage-callout">
+            <span class="callout-amount">185</span>
+            <span class="callout-unit">GB Left</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="attribution">
+      Challenge by 
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">
+        Frontend Mentor
+      </a>. 
+      Coded by <a href="#" rel="author">Mohamed EL Refaei</a>.
+    </div>
+  </body>
+</html>
